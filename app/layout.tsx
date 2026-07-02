@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
-import { Space_Mono } from "next/font/google";
+import { Space_Mono, Geist } from "next/font/google";
 import { siteConfig } from "../site.config";
 import "./globals.css";
+import { cn } from "@/lib/utils";
+
+const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 const spaceMono = Space_Mono({
   variable: "--font-space-mono",
@@ -22,8 +25,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={spaceMono.variable}
-      style={{ "--accent": siteConfig.accent } as React.CSSProperties}
+      className={cn("font-sans", geist.variable, spaceMono.variable)}
+      style={{ "--brand": siteConfig.accent } as React.CSSProperties}
     >
       <body>{children}</body>
     </html>

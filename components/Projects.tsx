@@ -2,45 +2,66 @@ import { Fragment } from "react";
 import { projects } from "../content/projects";
 import { siteConfig } from "../site.config";
 import Placeholder from "./Placeholder";
+import { Badge } from "@/components/ui/badge";
+import { ArrowUpRight } from "lucide-react";
 
 /** Projects / publications as figure + metadata rows. */
 export default function Projects() {
   const meta = siteConfig.nav.find((n) => n.id === "projects");
   return (
-    <section className="sec" id="projects">
-      <div className="sec-head">
-        <span className="sec-num">{meta?.num}</span>
-        <h2>{meta?.label ?? "Projects"}</h2>
+    <section id="projects" className="scroll-mt-20">
+      <div className="mb-5 flex items-center gap-3">
+        <span className="font-mono text-xs text-brand">{meta?.num}</span>
+        <h2 className="text-2xl font-medium tracking-tight">
+          {meta?.label ?? "Projects"}
+        </h2>
       </div>
-      <div className="proj">
+      <div className="flex flex-col gap-8">
         {projects.map((project, i) => (
-          <div className="prow" key={i}>
-            <Placeholder className="fig" label="teaser fig" src={project.figure} />
-            <div className="pmeta">
-              <div className="ptitle">{project.title}</div>
-              <div className="authors">
+          <article key={i} className="flex flex-col gap-5 sm:flex-row sm:gap-6">
+            <Placeholder
+              className="aspect-3/2 w-full shrink-0 rounded-lg sm:w-48"
+              label="teaser fig"
+              src={project.figure}
+            />
+            <div className="min-w-0 flex-1">
+              <h3 className="text-xl leading-snug font-medium">
+                {project.title}
+              </h3>
+              <p className="mt-1.5 font-mono text-xs text-muted-foreground">
                 {project.authors.map((author, j) => (
                   <Fragment key={j}>
                     {j > 0 && ", "}
-                    {author.me ? <em>{author.name}</em> : author.name}
+                    {author.me ? (
+                      <span className="text-brand">{author.name}</span>
+                    ) : (
+                      author.name
+                    )}
                   </Fragment>
                 ))}
-              </div>
-              <div className="lines">
-                <div className="real">{project.description}</div>
-              </div>
-              <div className="pfoot">
-                <span className="venue">{project.venue}</span>
-                <div className="plinks">
+              </p>
+              <p className="mt-2.5 text-[15px] text-foreground/90">
+                {project.description}
+              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <Badge variant="outline" className="font-mono">
+                  {project.venue}
+                </Badge>
+                <div className="flex flex-wrap gap-x-4 gap-y-1">
                   {project.links.map((link) => (
-                    <a className="plink" key={link.label} href={link.href}>
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      className="inline-flex items-center gap-0.5 font-mono text-xs text-muted-foreground transition-colors hover:text-brand"
+                    >
+                      <ArrowUpRight className="size-3.5 text-brand" />
                       {link.label}
                     </a>
                   ))}
                 </div>
               </div>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </section>

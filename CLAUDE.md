@@ -5,16 +5,19 @@ Guidance for working in this repo.
 ## What this is
 
 A small, statically-generated academic personal homepage. Next.js 16 (App
-Router) + React 19 + Tailwind v4, package manager **pnpm**. Output is a static
-export (`output: "export"`) hosted on **GitHub Pages** — there is no server
-runtime; nothing may use server-only features (no API routes, no dynamic
-`fetch` at request time, no `next/image` optimizer — `images.unoptimized` is
-set).
+Router) + React 19 + Tailwind v4 + **shadcn/ui**, package manager **pnpm**.
+Output is a static export (`output: "export"`) hosted on **GitHub Pages** —
+there is no server runtime; nothing may use server-only features (no API
+routes, no dynamic `fetch` at request time, no `next/image` optimizer —
+`images.unoptimized` is set). shadcn primitives are client/plain components, so
+they are static-export-safe.
 
-The visual design is the **"Mesh field" variant with sketch off** from
-`Personal Site Wireframes.html` (the wireframe is a multi-variant mockup kept
-for reference; only that one variant is implemented). The wireframe's
-explorer/variant-switcher chrome is NOT part of the site.
+The visual design started from the **"Mesh field" variant** of
+`Personal Site Wireframes.html` but was since **rebuilt on Tailwind utilities +
+shadcn/ui** as a deliberate refresh — it no longer matches the wireframe
+pixel-for-pixel, and the wireframe is now only loose historical reference. Kept
+from the original: the single accent colour, Space Mono labels, the decorative
+mesh / node-graph motif, numbered sections, and the light-only theme.
 
 ## Commands
 
@@ -34,31 +37,50 @@ not from editing components. When asked to change content, edit data; reserve
 component edits for layout/behaviour changes.
 
 - `site.config.ts` — single source of truth for identity, `accent` (injected as
-  the `--accent` CSS var on `<html>` in `app/layout.tsx`), `basePath`, monogram,
-  hero buttons, "elsewhere" links, and section `nav`. Also exports `basePath`,
-  which `next.config.ts` imports.
+  the `--brand` CSS var on `<html>` in `app/layout.tsx`; `--brand` drives
+  shadcn's `--primary`/`--ring` and the `text-brand`/`bg-brand` utilities, so
+  the whole UI re-themes from this one value), `basePath`, monogram, hero
+  buttons, "elsewhere" links, and section `nav`. Also exports `basePath`, which
+  `next.config.ts` imports.
 - `content/{news,projects,writing}.ts` — typed arrays of page entries.
 - `lib/types.ts` — shared TS interfaces for all of the above.
-- `components/` — `Sidebar` (the only client component — IntersectionObserver
-  scroll-spy + smooth-scroll), `MeshMotif` (decorative dotted field + node-graph
-  SVG), section components (`Hero`/`News`/`Projects`/`Writing`/`Footer`), and
-  `Placeholder` (the wireframe X-box; renders a `next/image` when given a `src`).
-- `app/page.tsx` composes `Sidebar` + main column (`MeshMotif` + sections).
-- `app/globals.css` — the wireframe's styles ported verbatim, but **only** the
-  resolved sketch-off + variant-B rules. Class names match the wireframe
-  (`.shell`, `.side`, `.navlist`, `.sec`, `.hero`, `.prow`, `.blog`, `.ph`,
-  `.motif .mesh`, `.nodes`, …). Tailwind is imported for utility use, but the
-  bespoke layout/motif styling is plain CSS keyed off these classes and the CSS
-  tokens (`--paper`, `--ink`, `--line`, `--accent`, `--font-mono`, …). Keep new
-  styling consistent with this token + class approach rather than scattering
-  Tailwind utilities through the markup.
+- `components/` — `SiteNav` (the only client component — React-state
+  IntersectionObserver scroll-spy + smooth-scroll; renders the sticky desktop
+  sidebar **and** a mobile top bar whose hamburger opens a shadcn `Sheet` with
+  the same nav), `MeshMotif` (decorative dotted field + node-graph SVG, reading
+  `var(--brand)`), section components (`Hero`/`News`/`Projects`/`Writing`/
+  `Footer`), and `Placeholder` (a muted image skeleton; renders a `next/image`
+  when given a `src`).
+- `components/ui/` — shadcn primitives (`button`, `card`, `badge`, `separator`,
+  `sheet`). Add more with `pnpm dlx shadcn@latest add <name>`. `lib/utils.ts`
+  exports `cn()`; `components.json` is the shadcn config (Tailwind v4, neutral
+  base, `@/` aliases).
+- `app/page.tsx` composes `SiteNav` + main column (`MeshMotif` + sections),
+  laid out entirely with Tailwind utilities.
+- `app/globals.css` — Tailwind + shadcn setup, **not** bespoke component CSS:
+  the imports (`tailwindcss`, `tw-animate-css`, `shadcn/tailwind.css`), the
+  design tokens in `:root`, a single `@theme inline` block (maps tokens to
+  utilities, adds `--color-brand` and the `--breakpoint-side: 55rem` cutoff →
+  the `side:` variant), the shadcn `@layer base`, and the one bespoke rule kept,
+  `.mesh` (the radial-gradient dot field). Style with Tailwind utilities +
+  shadcn components in the markup; only add a new scoped CSS rule for an effect
+  that is genuinely awkward as utilities (like `.mesh`).
 
 ### Styling rules of thumb
 
-- One accent colour, driven by `--accent`; don't hardcode the red elsewhere.
-- Mono font (`--font-mono`, Space Mono) is for labels/dates/nums/tags; UI font
-  is Helvetica Neue/Arial. Light theme only — there is no dark mode.
-- Sidebar hides below 880px (per the wireframe).
+- Utilities-first: use Tailwind utilities and the token-backed colours
+  (`bg-background`, `text-foreground`, `text-muted-foreground`, `border-border`,
+  `text-brand`, `bg-brand`) and shadcn components rather than writing new CSS.
+- One accent colour, driven by `--brand` (→ `--primary`/`--ring`); never
+  hardcode the red. Re-theme by editing `accent` in `site.config.ts` only.
+- `font-mono` (Space Mono) is for labels/dates/nums/tags/venues; the default
+  sans is Geist (shadcn). Light theme only — the `.dark` block is intentionally
+  omitted (the `dark:` classes in `components/ui/*` stay dormant; keep the
+  `@custom-variant dark` line so those classes still compile).
+- The desktop sidebar hides below the `side:` breakpoint (880px / 55rem) and the
+  mobile top-bar + `Sheet` take over; use `side:` for sidebar-vs-mobile layout
+  splits. Off-scale spacing uses canonical fractional utilities (`size-1.75`,
+  `right-4.5`, `w-57`) or arbitrary values.
 
 ## GitHub Pages
 
