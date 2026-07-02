@@ -17,7 +17,9 @@ The visual design started from the **"Mesh field" variant** of
 shadcn/ui** as a deliberate refresh — it no longer matches the wireframe
 pixel-for-pixel, and the wireframe is now only loose historical reference. Kept
 from the original: the single accent colour, Space Mono labels, the decorative
-mesh / node-graph motif, numbered sections, and the light-only theme.
+mesh / node-graph motif, and numbered sections. A dark ("night") mode was later
+added on top (see the styling rules below); the accent stays constant across
+both themes.
 
 ## Commands
 
@@ -62,9 +64,10 @@ component edits for layout/behaviour changes.
   design tokens in `:root`, a single `@theme inline` block (maps tokens to
   utilities, adds `--color-brand` and the `--breakpoint-side: 55rem` cutoff →
   the `side:` variant), the shadcn `@layer base`, and the one bespoke rule kept,
-  `.mesh` (the radial-gradient dot field). Style with Tailwind utilities +
-  shadcn components in the markup; only add a new scoped CSS rule for an effect
-  that is genuinely awkward as utilities (like `.mesh`).
+  `.mesh` (the radial-gradient dot field), plus the `.dark` block that overrides
+  the neutral tokens for night mode. Style with Tailwind utilities + shadcn
+  components in the markup; only add a new scoped CSS rule for an effect that is
+  genuinely awkward as utilities (like `.mesh`).
 
 ### Styling rules of thumb
 
@@ -74,9 +77,17 @@ component edits for layout/behaviour changes.
 - One accent colour, driven by `--brand` (→ `--primary`/`--ring`); never
   hardcode the red. Re-theme by editing `accent` in `site.config.ts` only.
 - `font-mono` (Space Mono) is for labels/dates/nums/tags/venues; the default
-  sans is Geist (shadcn). Light theme only — the `.dark` block is intentionally
-  omitted (the `dark:` classes in `components/ui/*` stay dormant; keep the
-  `@custom-variant dark` line so those classes still compile).
+  sans is Geist (shadcn).
+- Light + dark ("night") mode via **`next-themes`** (`ThemeProvider` in
+  `app/layout.tsx`, wrapped by `components/theme-provider.tsx`): it toggles
+  `.dark` on `<html>` (default `system`, choice persisted), which the
+  `@custom-variant dark` line and the `dark:` classes in `components/ui/*` key
+  off. Dark colours live in the `.dark` block in `app/globals.css` and override
+  only the **neutral** tokens — `--brand`/`--primary`/`--ring` stay constant
+  (the accent is injected inline on `<html>`, which beats any `.dark` rule
+  anyway). `components/ThemeToggle.tsx` is the sun/moon switch in `SiteNav`. When
+  adding UI, use the token-backed colours so it themes automatically; avoid
+  hardcoded neutrals that only read on one background.
 - The desktop sidebar hides below the `side:` breakpoint (880px / 55rem) and the
   mobile top-bar + `Sheet` take over; use `side:` for sidebar-vs-mobile layout
   splits. Off-scale spacing uses canonical fractional utilities (`size-1.75`,

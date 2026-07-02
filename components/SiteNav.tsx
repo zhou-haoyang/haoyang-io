@@ -1,9 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Menu } from "lucide-react";
-import { siteConfig } from "../site.config";
-import { cn } from "@/lib/utils";
+import ThemeToggle from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -13,6 +10,10 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
+import { Menu } from "lucide-react";
+import { useEffect, useState } from "react";
+import { siteConfig } from "../site.config";
 
 /** Pixels of headroom kept above a section when smooth-scrolling to it. */
 const SCROLL_OFFSET = 24;
@@ -125,7 +126,7 @@ export default function SiteNav() {
     <>
       {/* Mobile top bar */}
       <header className="sticky top-0 z-30 flex w-full items-center justify-between border-b border-border bg-background/80 px-6 py-3 backdrop-blur side:hidden">
-        {logo}
+        {/* {logo} */}
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
             <Button variant="ghost" size="icon" aria-label="Open navigation">
@@ -142,16 +143,20 @@ export default function SiteNav() {
               </SheetDescription>
             </SheetHeader>
             <div className="px-4">{navLinks}</div>
-            <div className="mt-auto p-4">{elsewhere}</div>
+            {/* <div className="mt-auto p-4">{elsewhere}</div> */}
           </SheetContent>
         </Sheet>
+        <ThemeToggle />
       </header>
 
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-screen w-57 shrink-0 flex-col gap-6 border-l border-border px-6 pt-9 pb-6 side:flex">
-        {logo}
+        {/* {logo} */}
         {navLinks}
-        <div className="mt-auto">{elsewhere}</div>
+        {/* <div className="mt-auto">{elsewhere}</div> */}
+        <div className="mt-auto -ml-2">
+          <ThemeToggle />
+        </div>
       </aside>
     </>
   );

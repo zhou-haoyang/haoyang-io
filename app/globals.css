@@ -57,6 +57,29 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
+/* Night mode. next-themes toggles `.dark` on <html>; these override the neutral
+   tokens in the site's warm-ink identity. The brand accent (--brand/--primary/
+   --ring) is intentionally NOT overridden — it's injected inline on <html> from
+   site.config.ts (inline styles beat this rule anyway) and reads well on both
+   backgrounds, keeping the "re-theme from one value" principle. */
+.dark {
+  --background: oklch(0.17 0.006 60); /* warm near-black */
+  --foreground: oklch(0.92 0.006 75); /* warm off-white */
+  --card: oklch(0.2 0.006 60);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.2 0.006 60);
+  --popover-foreground: var(--foreground);
+  --secondary: oklch(0.25 0.005 60);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.25 0.005 60);
+  --muted-foreground: oklch(0.68 0.005 70);
+  --accent: oklch(0.27 0.005 60);
+  --accent-foreground: var(--foreground);
+  --border: oklch(0.3 0.005 60);
+  --input: oklch(0.3 0.005 60);
+  --phx: oklch(0.32 0 0); /* mesh dots (MeshMotif), was #d2d2d2 */
+}
+
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: var(--font-sans);
