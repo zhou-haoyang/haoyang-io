@@ -17,7 +17,7 @@ export default function Home() {
             <Hero />
             <News />
             <Projects />
-            <Writing />
+            {/* <Writing /> */}
             <Footer />
           </div>
         </main>

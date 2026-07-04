@@ -7,7 +7,7 @@ import type { SiteConfig } from "./lib/types";
  * For content lists (news / projects / writing) see `content/*.ts`.
  */
 export const siteConfig: SiteConfig = {
-  name: "Your Name",
+  name: "Haoyang Zhou",
   role: "PhD Student",
   institution: "ETH Zürich",
   location: "Zürich, CH",
@@ -23,22 +23,22 @@ export const siteConfig: SiteConfig = {
   monogram: "YN",
 
   hero: [
-    { label: "Email", href: "mailto:you@example.com" },
-    { label: "GitHub", href: "https://github.com/yourname" },
-    { label: "Google Scholar", href: "https://scholar.google.com/" },
+    { label: "Email", href: "mailto:haoyang.zhou@ai.ethz.ch" },
+    { label: "GitHub", href: "https://github.com/zhou-haoyang" },
+    { label: "Google Scholar", href: "https://scholar.google.com/citations?user=WS3dffgAAAAJ" },
   ],
 
   elsewhere: [
-    { label: "email", href: "mailto:you@example.com" },
-    { label: "github", href: "https://github.com/yourname" },
-    { label: "scholar", href: "https://scholar.google.com/" },
+    // { label: "email", href: "mailto:you@example.com" },
+    // { label: "github", href: "https://github.com/yourname" },
+    // { label: "scholar", href: "https://scholar.google.com/" },
   ],
 
   nav: [
     { id: "intro", num: "01", label: "Intro" },
     { id: "news", num: "02", label: "News" },
     { id: "projects", num: "03", label: "Projects" },
-    { id: "writing", num: "04", label: "Writing" },
+    // { id: "writing", num: "04", label: "Writing" },
   ],
 };
 
