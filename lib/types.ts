@@ -28,6 +28,8 @@ export interface Author {
   name: string;
   /** Highlight this author (i.e. you) in the accent colour. */
   me?: boolean;
+  /** Optional link for the author (e.g. their homepage). */
+  href?: string;
 }
 
 /** An outbound link on a project (project page, paper, arXiv, code, video…). */
@@ -40,8 +42,11 @@ export interface ProjectLink {
 export interface Project {
   title: string;
   authors: Author[];
-  /** Venue badge, e.g. "SIGGRAPH 2026" or "Preprint". */
-  venue: string;
+  /**
+   * Venue badge(s), e.g. "SIGGRAPH 2026", "Preprint", or a list rendered as
+   * one badge each, e.g. ["SIGGRAPH 2026", "ToG"].
+   */
+  venue: string | string[];
   /** One or two sentence summary. */
   description: string;
   links: ProjectLink[];
