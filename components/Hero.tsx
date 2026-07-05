@@ -24,8 +24,10 @@ export default function Hero() {
     <section id="intro" className="scroll-mt-20">
       <div className="flex flex-col gap-6 sm:flex-row sm:gap-7">
         <Placeholder
-          className="aspect-7/8 w-32 shrink-0 rounded-lg"
+          className="aspect-square w-32 shrink-0 rounded-lg sm:self-start sm:aspect-3/4"
           label="photo"
+          src="/photo.png"
+          alt={siteConfig.name}
         />
         <div className="min-w-0 flex-1">
           <h1 className="text-4xl leading-[1.05] font-medium tracking-tight">
