@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <!--
+    Node-graph mark — distills the site's mesh / particle motif
+    (components/ParticleField.tsx: brand nodes joined by thin edges).
+    Colour mirrors site.config.ts `accent` oklch(0.60 0.19 33) = #da4528;
+    a static file can't read the brand CSS variable, so it's hardcoded here.
+    If `accent` changes, regenerate this glyph plus app/favicon.ico and
+    app/apple-icon.png (see plan).
+  -->
+  <g stroke="#da4528" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.5">
+    <line x1="8" y1="9" x2="23" y2="7" />
+    <line x1="8" y1="9" x2="14" y2="22" />
+    <line x1="8" y1="9" x2="6" y2="24" />
+    <line x1="23" y1="7" x2="26" y2="19" />
+    <line x1="26" y1="19" x2="14" y2="22" />
+    <line x1="14" y1="22" x2="6" y2="24" />
+  </g>
+  <g fill="#da4528">
+    <circle cx="14" cy="22" r="3.2" />
+    <circle cx="8" cy="9" r="2.8" />
+    <circle cx="26" cy="19" r="2.5" />
+    <circle cx="23" cy="7" r="2.2" />
+    <circle cx="6" cy="24" r="2.1" />
+  </g>
+</svg>
