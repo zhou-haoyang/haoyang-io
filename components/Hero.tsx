@@ -28,6 +28,7 @@ export default function Hero() {
           label="photo"
           src="/photo.png"
           alt={siteConfig.name}
+          sizes="128px"
         />
         <div className="min-w-0 flex-1">
           <h1 className="text-4xl leading-[1.05] font-medium tracking-tight">

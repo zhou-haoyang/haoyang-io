@@ -85,11 +85,6 @@ export interface SiteConfig {
   bio: string;
   /** Accent colour as a CSS colour string (oklch recommended). */
   accent: string;
-  /**
-   * Base path the site is served from. "" for a user/org page
-   * (username.github.io); "/repo-name" for a project page.
-   */
-  basePath: string;
   /** Two-letter monogram for the logo mark. */
   monogram: string;
   /** Buttons shown in the hero. */

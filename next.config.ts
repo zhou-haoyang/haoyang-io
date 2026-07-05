@@ -1,16 +1,31 @@
 import type { NextConfig } from "next";
-import { basePath } from "./site.config";
 
 const nextConfig: NextConfig = {
-  // Static HTML export for GitHub Pages.
-  output: "export",
-  // GitHub Pages can't run Next's image optimizer.
-  images: { unoptimized: true },
-  // Emit per-route folders (foo/index.html) — friendlier for static hosting.
-  trailingSlash: true,
-  // "" for a user/org page; "/repo-name" for a project page (set in site.config).
-  basePath: basePath || undefined,
-  assetPrefix: basePath || undefined,
+  // Deployed on Vercel, which runs Next natively — no static export, no
+  // basePath, and the image optimizer is on. Static pages are still
+  // pre-rendered and served from Vercel's CDN. (Next/Vercel already serve
+  // hashed `/_next/static` assets as immutable, so we only add security
+  // headers here.)
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          // Force HTTPS for two years, including subdomains; eligible for preload.
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains; preload",
+          },
+          // Don't let browsers MIME-sniff responses away from the declared type.
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          // Send only the origin on cross-origin navigations.
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          // Opt out of powerful features this static site never uses.
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -1,15 +1,14 @@
 # Personal Website
 
-A small, statically-generated academic homepage built with Next.js 16 (App
-Router) and Tailwind v4, designed to be hosted on GitHub Pages. The design is
-the "Mesh field" variant from `Personal Site Wireframes.html`.
+A small academic homepage built with Next.js 16 (App Router) and Tailwind v4,
+hosted on Vercel.
 
 ## Develop
 
 ```bash
 pnpm install
 pnpm dev      # http://localhost:3000
-pnpm build    # static export → ./out
+pnpm build    # production build
 ```
 
 ## Configure
@@ -32,18 +31,19 @@ Drop images in `public/` and reference them by path, e.g. `figure: "/teaser.png"
 Set `accent` in `site.config.ts` to any CSS colour (oklch recommended). It is
 injected as the `--accent` CSS variable and used throughout.
 
-## Deploy to GitHub Pages
+## Deploy to Vercel
 
-1. Set `basePath` in `site.config.ts`:
-   - `""` for a user/org page served at `username.github.io`.
-   - `"/repo-name"` for a project page served at `username.github.io/repo-name`.
-2. Push to GitHub, then under **Settings → Pages → Build and deployment** set
-   the source to **GitHub Actions**.
-3. The included workflow (`.github/workflows/deploy.yml`) builds and deploys on
-   every push to `main`. Or build locally (`pnpm build`) and publish `./out`
-   yourself.
+1. Import the repo in the [Vercel dashboard](https://vercel.com/new). It
+   auto-detects Next.js and pnpm (from `pnpm-lock.yaml`) — no build settings to
+   configure.
+2. Every push to `main` deploys to production; pull requests and other branches
+   get their own preview deployments automatically.
+3. Under **Project → Settings → Domains**, attach your custom domain (this site
+   uses `haoyang.io`) and add the DNS records Vercel shows. Keep it in sync with
+   `metadataBase` in `app/layout.tsx`.
 
-The `public/.nojekyll` file ensures GitHub Pages serves Next's `_next/` assets.
+Vercel runs Next.js natively, so the image optimizer, security/cache headers
+(`next.config.ts`), and any future server features work out of the box.
 
 ## Add writing posts later
 

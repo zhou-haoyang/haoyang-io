@@ -13,9 +13,26 @@ const spaceMono = Space_Mono({
   weight: ["400", "700"],
 });
 
+const title = `${siteConfig.name} · ${siteConfig.institution}`;
+
 export const metadata: Metadata = {
-  title: `${siteConfig.name} · ${siteConfig.institution}`,
+  // Canonical origin so OpenGraph/Twitter/canonical URLs resolve absolutely.
+  metadataBase: new URL("https://haoyang.io"),
+  title,
   description: siteConfig.bio,
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: siteConfig.name,
+    title,
+    description: siteConfig.bio,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary",
+    title,
+    description: siteConfig.bio,
+  },
 };
 
 export default function RootLayout({

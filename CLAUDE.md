@@ -4,13 +4,13 @@ Guidance for working in this repo.
 
 ## What this is
 
-A small, statically-generated academic personal homepage. Next.js 16 (App
-Router) + React 19 + Tailwind v4 + **shadcn/ui**, package manager **pnpm**.
-Output is a static export (`output: "export"`) hosted on **GitHub Pages** —
-there is no server runtime; nothing may use server-only features (no API
-routes, no dynamic `fetch` at request time, no `next/image` optimizer —
-`images.unoptimized` is set). shadcn primitives are client/plain components, so
-they are static-export-safe.
+A small academic personal homepage. Next.js 16 (App Router) + React 19 +
+Tailwind v4 + **shadcn/ui**, package manager **pnpm**. Hosted on **Vercel**,
+which runs Next.js natively: pages are pre-rendered and served from Vercel's
+CDN, the `next/image` optimizer is on, and server features (custom `headers()`,
+route handlers, ISR) are available if ever needed. The site is still effectively
+static — it just isn't a locked-down static export anymore, so prefer static
+rendering but you're no longer forced into it.
 
 The visual design started from the **"Mesh field" variant** of
 `Personal Site Wireframes.html` but was since **rebuilt on Tailwind utilities +
@@ -25,12 +25,12 @@ both themes.
 
 ```bash
 pnpm dev      # http://localhost:3000
-pnpm build    # static export → ./out
+pnpm build    # production build (.next)
 pnpm lint     # eslint
 ```
 
 Always run `pnpm build` and `pnpm lint` before considering a change done — the
-export step catches anything that breaks static generation.
+build catches anything that breaks static generation or types.
 
 ## Architecture & conventions
 
@@ -41,9 +41,8 @@ component edits for layout/behaviour changes.
 - `site.config.ts` — single source of truth for identity, `accent` (injected as
   the `--brand` CSS var on `<html>` in `app/layout.tsx`; `--brand` drives
   shadcn's `--primary`/`--ring` and the `text-brand`/`bg-brand` utilities, so
-  the whole UI re-themes from this one value), `basePath`, monogram, hero
-  buttons, "elsewhere" links, and section `nav`. Also exports `basePath`, which
-  `next.config.ts` imports.
+  the whole UI re-themes from this one value), monogram, hero buttons,
+  "elsewhere" links, and section `nav`.
 - `content/{news,projects,writing}.ts` — typed arrays of page entries.
 - `lib/types.ts` — shared TS interfaces for all of the above.
 - `components/` — `SiteNav` (the only client component — React-state
@@ -93,14 +92,20 @@ component edits for layout/behaviour changes.
   splits. Off-scale spacing uses canonical fractional utilities (`size-1.75`,
   `right-4.5`, `w-57`) or arbitrary values.
 
-## GitHub Pages
+## Vercel
 
-- `basePath` in `site.config.ts`: `""` for `username.github.io`; `"/repo-name"`
-  for a project page. `next.config.ts` derives `basePath`/`assetPrefix` from it.
-  Internal navigation uses hash anchors (`#news`), so it's basePath-agnostic;
-  images go through `next/image`/`public/` so they respect `basePath`.
-- `public/.nojekyll` must stay (lets Pages serve `_next/`).
-- `.github/workflows/deploy.yml` builds and deploys `./out` on push to `main`.
+- Deployed via Vercel's Git integration (no workflow file): push to `main` →
+  production, other branches/PRs → preview deployments. Vercel auto-detects
+  Next.js + pnpm; there are no build settings to configure.
+- Served at the root of a custom domain (`haoyang.io`), so there's no
+  `basePath`. Internal navigation uses hash anchors (`#news`); images go through
+  `next/image` / `public/`.
+- `app/layout.tsx` sets `metadataBase` to the production origin so OpenGraph /
+  canonical URLs resolve — keep it in sync with the attached domain.
+- `next.config.ts` is intentionally minimal: it only defines an async
+  `headers()` block (site-wide security headers), which is possible because this
+  is no longer a static export. Hashed `/_next/static` assets are already served
+  immutable by Next/Vercel, so we don't set cache headers ourselves.
 
 ## Status / TODO
 

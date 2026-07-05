@@ -17,10 +17,7 @@ export const siteConfig: SiteConfig = {
   // Warm red-orange (wireframe default). Any CSS colour works; oklch recommended.
   accent: "oklch(0.60 0.19 33)",
 
-  // "" for username.github.io (root). "/repo-name" for a project page.
-  basePath: "",
-
-  monogram: "YN",
+  monogram: "HZ",
 
   hero: [
     { label: "Email", href: "mailto:haoyang.zhou@ai.ethz.ch" },
@@ -41,8 +38,5 @@ export const siteConfig: SiteConfig = {
     // { id: "writing", num: "04", label: "Writing" },
   ],
 };
-
-/** Convenience re-export used by next.config.ts. */
-export const basePath = siteConfig.basePath;
 
 export default siteConfig;
